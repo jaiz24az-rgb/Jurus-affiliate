@@ -1,0 +1,8 @@
+{
+  "name": "Affiliatren AI - Trend & Profit Engine",
+  "description": "Platform intelijen affiliate marketing tren pasar Indonesia (Shopee, TikTok Shop, Tokopedia) bertenaga Level Mandor Digital (Chief Orchestrator), mesin produksi massal 1.000 konten per hari dengan pengaman anti-shadowban, Council multi-AI anti-halusinasi 99% akurasi, dan RCOR Prompting Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
