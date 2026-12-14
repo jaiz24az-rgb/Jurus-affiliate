@@ -281,6 +281,25 @@ export const MediaDownloaderHub: React.FC<MediaDownloaderHubProps> = ({
             <strong className="text-slate-400 block">Caption & Hashtag Rekomendasi:</strong>
             <p className="text-slate-200 font-mono text-[11px] select-all">{aiScript.caption}</p>
           </div>
+
+          {aiScript.aiVideoPrompt && (
+            <div className="p-3 bg-rose-950/20 rounded-lg border border-rose-500/30 text-xs space-y-1.5">
+              <div className="flex items-center justify-between">
+                <strong className="text-rose-400 flex items-center gap-1.5">
+                  <Video className="w-3.5 h-3.5" />
+                  <span>Prompt Visual AI Video (Veo / Kling / Runway 9:16):</span>
+                </strong>
+                <button
+                  onClick={() => handleCopyText(aiScript.aiVideoPrompt, 'media-ai-video-prompt')}
+                  className="text-[11px] text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
+                >
+                  {copiedKey === 'media-ai-video-prompt' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedKey === 'media-ai-video-prompt' ? 'Tersalin' : 'Salin Prompt'}</span>
+                </button>
+              </div>
+              <p className="text-slate-200 font-mono text-[11px] select-all leading-relaxed">{aiScript.aiVideoPrompt}</p>
+            </div>
+          )}
         </div>
       )}
     </div>

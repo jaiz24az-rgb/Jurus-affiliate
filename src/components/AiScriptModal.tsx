@@ -157,6 +157,27 @@ export const AiScriptModal: React.FC<AiScriptModalProps> = ({ product, onClose }
                   <span className="text-slate-400 font-semibold block">📝 Caption & Hashtags Rekomendasi:</span>
                   <p className="text-slate-300 font-mono text-[11px] select-all">{scriptData.caption}</p>
                 </div>
+
+                {scriptData.aiVideoPrompt && (
+                  <div className="p-3 bg-rose-950/20 border border-rose-500/30 rounded-lg space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-rose-400 font-semibold flex items-center gap-1.5">
+                        <Video className="w-3.5 h-3.5" />
+                        <span>Prompt Visual AI Video (Veo / Kling / Runway 9:16):</span>
+                      </span>
+                      <button
+                        onClick={() => handleCopy(scriptData.aiVideoPrompt, 'ai-video-prompt')}
+                        className="text-[11px] text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
+                      >
+                        {copiedKey === 'ai-video-prompt' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        <span>{copiedKey === 'ai-video-prompt' ? 'Tersalin' : 'Salin Prompt'}</span>
+                      </button>
+                    </div>
+                    <p className="text-slate-200 font-mono text-[11px] select-all leading-relaxed">
+                      {scriptData.aiVideoPrompt}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           ) : (

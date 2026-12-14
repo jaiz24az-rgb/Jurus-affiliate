@@ -231,3 +231,29 @@ export interface InitialProcessStrategy {
   };
 }
 
+// Viral Video Prompt Studio
+export interface ViralVideoScene {
+  timeRange: string;
+  phaseLabel: string;
+  visualPrompt: string;
+  cameraMotion: string;
+  onScreenText: string;
+  voiceoverId: string;
+  sfxCue: string;
+}
+
+export interface ViralVideoPromptBlueprint {
+  title: string;
+  style: string;
+  platform: string;
+  duration: string;
+  masterAiVideoPrompt: string;
+  negativePrompt: string;
+  scenes: ViralVideoScene[];
+  hookVariations: string[];
+  caption: string;
+  hashtags: string[];
+  bgmRecommendation: string;
+}
+
+

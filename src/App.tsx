@@ -10,12 +10,13 @@ import { MandorProductionHub } from './components/MandorProductionHub';
 import { CouncilCheckAndBalance } from './components/CouncilCheckAndBalance';
 import { RcorPromptStudio } from './components/RcorPromptStudio';
 import { InitialSyncWorkflow } from './components/InitialSyncWorkflow';
+import { ViralVideoPromptStudio } from './components/ViralVideoPromptStudio';
 import { MediaModal } from './components/MediaModal';
 import { AiScriptModal } from './components/AiScriptModal';
 import { OpportunityToast } from './components/OpportunityToast';
 import { INITIAL_PRODUCTS, INITIAL_EARNINGS, INITIAL_ALERTS } from './data/mockProducts';
 import { getInitialStrategyPreset } from './data/initialProcessPresets';
-import { AffiliateProduct, OpportunityAlert, InitialProcessStrategy } from './types/affiliate';
+import { AffiliateProduct, OpportunityAlert, InitialProcessStrategy, RcorPromptData } from './types/affiliate';
 import { playOpportunityChime } from './utils/formatters';
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<string>('proses-awal');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [councilAuditScript, setCouncilAuditScript] = useState<string | undefined>(undefined);
+  const [rcorExternalPreset, setRcorExternalPreset] = useState<RcorPromptData | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<AffiliateProduct>(INITIAL_PRODUCTS[0]);
   const [initialStrategy, setInitialStrategy] = useState<InitialProcessStrategy>(() =>
     getInitialStrategyPreset(INITIAL_PRODUCTS[0])
@@ -193,11 +195,29 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'viral-video-prompt' && (
+          <ViralVideoPromptStudio
+            products={products}
+            selectedProduct={selectedProduct}
+            onSelectProduct={setSelectedProduct}
+            onSendToCouncil={(script, prod) => {
+              setCouncilAuditScript(script);
+              setSelectedProduct(prod);
+              setActiveTab('council-audit');
+            }}
+            onSendToRcor={(preset) => {
+              setRcorExternalPreset(preset);
+              setActiveTab('rcor-prompter');
+            }}
+          />
+        )}
+
         {activeTab === 'rcor-prompter' && (
           <RcorPromptStudio
             products={products}
             selectedProduct={selectedProduct}
             onSelectProduct={setSelectedProduct}
+            externalPreset={rcorExternalPreset}
           />
         )}
 

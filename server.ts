@@ -105,7 +105,7 @@ Format keluaran WAJIB JSON:
 }`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: prompt,
       config: {
         responseMimeType: 'application/json',
@@ -141,6 +141,7 @@ app.post('/api/ai/generate-script', async (req: Request, res: Response) => {
     solution: 'Nah, setelah gue cobain sendiri selama 2 minggu, ini beneran awet, materialnya kokoh, dan fungsi utamanya bener-bener ngebantu rutinitas harian.',
     cta: 'Mumpung lagi flash sale diskon hingga 40% dan gratis ongkir, langsung klik keranjang kuning di kiri bawah sebelum kehabisan voucher!',
     caption: 'Review jujur produk viral yang lagi rame di FYP! Cek keranjang sekarang #RacunBelanja #AffiliateTrending #PromoHariIni #RekomendasiBarang',
+    aiVideoPrompt: 'Vertical 9:16 dynamic UGC creator shot, bright studio ring-light, energetic creator holding product close to camera lens in 0-3s hook, crisp smooth macro B-roll showing product texture, quick snap-cut transitions, vibrant commercial color grading, 4K photorealistic.',
   };
 
   try {
@@ -164,11 +165,12 @@ WAJIB FORMAT JSON:
   "problem": "Pemaparan masalah relatable penonton (3-12 detik)",
   "solution": "Demo produk & pembuktian hasil nyata (12-30 detik)",
   "cta": "Call to action tegas dan urgensi promo terbatas (30-40 detik)",
-  "caption": "Teks caption siap salin dengan hashtag viral tren Indonesia"
+  "caption": "Teks caption siap salin dengan hashtag viral tren Indonesia",
+  "aiVideoPrompt": "Prompt visual AI Video Generator (bahasa Inggris, detail kamera 9:16, pencahayaan, gerakan produk) siap tempel ke Veo/Kling/Runway"
 }`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: prompt,
       config: {
         responseMimeType: 'application/json',
@@ -181,6 +183,7 @@ WAJIB FORMAT JSON:
             solution: { type: Type.STRING },
             cta: { type: Type.STRING },
             caption: { type: Type.STRING },
+            aiVideoPrompt: { type: Type.STRING },
           },
         },
       },
@@ -291,7 +294,7 @@ Keluarkan format WAJIB JSON dengan struktur:
 mandorStrategy, antiShadowbanProtocol, delegatedAgents, batchSample.`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: prompt,
       config: {
         responseMimeType: 'application/json',
@@ -340,7 +343,7 @@ Keluarkan format JSON dengan:
 drafterDraft, drafterModel, validatorCritique, validatorModel, chiefAuditorConsensus, accuracyScore, complianceSafe, antiShadowbanSafe, auditTimestamp.`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: prompt,
       config: {
         responseMimeType: 'application/json',
@@ -390,7 +393,7 @@ ${reference ? `[REFERENCE / BENCHMARK (R)]\n${reference}` : ''}
 Pastikan bahasa natural Indonesia, tajam, meyakinkan, dan sesuai tren konsumen Indonesia terkini.`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: rcorStructuredPrompt,
     });
 
@@ -576,7 +579,7 @@ FORMAT WAJIB JSON:
 }`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: prompt,
       config: {
         responseMimeType: 'application/json',
@@ -587,6 +590,105 @@ FORMAT WAJIB JSON:
     return res.json({ success: true, data: parsed });
   } catch (error: any) {
     return res.json({ success: true, data: fallbackData });
+  }
+});
+
+// 10. AI Viral Video Prompt Generator (Veo/Kling/Runway/CapCut Ready + Storyboard Scene-by-Scene)
+app.post('/api/ai/viral-video-prompt', async (req: Request, res: Response) => {
+  try {
+    const ai = getAIClient();
+    if (!ai) {
+      return res.status(503).json({
+        success: false,
+        error: 'GEMINI_API_KEY belum terpasang di Settings > Secrets. Anda tetap dapat menggunakan Bank Prompt Siap Pakai di bawah ini.',
+      });
+    }
+
+    const {
+      productTitle,
+      category,
+      price,
+      commissionPerSale,
+      targetPlatform = 'TikTok FYP',
+      videoStyle = 'POV Racun Belanja',
+      duration = '30 detik',
+      targetTool = 'Lengkap (AI Video + Shooting HP/CapCut)',
+      customTopic,
+    } = req.body;
+
+    const subject = customTopic?.trim() ? customTopic.trim() : `${productTitle} (${category})`;
+
+    const prompt = `Anda adalah Creative Director & Viral Short-Form Video Prompt Engineer nomor satu di Indonesia untuk TikTok Shop, Shopee Video, dan Reels.
+Buatkan rancangan lengkap PROMPT UNTUK MEMBUAT VIDEO VIRAL berdasarkan spesifikasi berikut:
+- Produk / Topik: "${subject}"
+- Harga Produk: Rp ${Number(price || 150000).toLocaleString('id-ID')} | Komisi per Penjualan: Rp ${Number(commissionPerSale || 20000).toLocaleString('id-ID')}
+- Gaya Video Viral: ${videoStyle}
+- Platform Target: ${targetPlatform}
+- Durasi Total: ${duration}
+- Fokus Output Tool: ${targetTool}
+
+Hasil harus memicu retensi tinggi di 3 detik pertama (Pattern Interrupt), memancing komentar FYP, dan mengarahkan klik keranjang kuning.
+WAJIB keluarkan JSON terstruktur sesuai schema:
+1. "masterAiVideoPrompt": Prompt visual sinematik dalam bahasa Inggris yang detail dan siap ditempel langsung ke AI Video Generator (Veo, Kling AI, Sora, Runway Gen-3) — mencakup rasio vertikal 9:16, pencahayaan, gerakan kamera, tekstur produk, ekspresi kreator, dan pacing cepat.
+2. "negativePrompt": Daftar kata negatif bahasa Inggris untuk menghindari distorsi/glitch pada AI Video Generator.
+3. "scenes": Array berisi tepat 4 adegan berurutan (Detik 0-3 Hook, Detik 3-12 Masalah/Setup, Detik 12-22 Demo/Bukti Nyata, Detik 22-30 CTA & Urgensi Promo) lengkap dengan visualPrompt (detail adegan visual), cameraMotion, onScreenText (teks overlay singkat mencolok Bahasa Indonesia), voiceoverId (kalimat sulih suara Bahasa Indonesia natural & persuasif), dan sfxCue.
+4. "hookVariations": 3 variasi kalimat hook 3 detik pertama yang berbeda sudut pandang untuk A/B testing anti-shadowban.
+5. "caption": Caption siap salin untuk posting.
+6. "hashtags": 5 hashtag viral Indonesia relevan.
+7. "bgmRecommendation": Rekomendasi musik/audio latar dan tempo ketukan editing.`;
+
+    const response = await ai.models.generateContent({
+      model: 'gemini-4-hydrogen',
+      contents: prompt,
+      config: {
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            title: { type: Type.STRING },
+            style: { type: Type.STRING },
+            platform: { type: Type.STRING },
+            duration: { type: Type.STRING },
+            masterAiVideoPrompt: { type: Type.STRING },
+            negativePrompt: { type: Type.STRING },
+            scenes: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  timeRange: { type: Type.STRING },
+                  phaseLabel: { type: Type.STRING },
+                  visualPrompt: { type: Type.STRING },
+                  cameraMotion: { type: Type.STRING },
+                  onScreenText: { type: Type.STRING },
+                  voiceoverId: { type: Type.STRING },
+                  sfxCue: { type: Type.STRING },
+                },
+              },
+            },
+            hookVariations: {
+              type: Type.ARRAY,
+              items: { type: Type.STRING },
+            },
+            caption: { type: Type.STRING },
+            hashtags: {
+              type: Type.ARRAY,
+              items: { type: Type.STRING },
+            },
+            bgmRecommendation: { type: Type.STRING },
+          },
+        },
+      },
+    });
+
+    const parsed = JSON.parse((response.text ?? '{}').trim());
+    return res.json({ success: true, data: parsed });
+  } catch (error: any) {
+    console.error('Error generating viral video prompt:', error);
+    return res.status(500).json({
+      success: false,
+      error: error?.message || 'Gagal menghubungi AI untuk membuat prompt video viral.',
+    });
   }
 });
 

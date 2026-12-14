@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, Volume2, VolumeX, Sparkles, Cpu, Scale, Terminal, CheckCircle2 } from 'lucide-react';
+import { Bell, Volume2, VolumeX, Sparkles, Cpu, Scale, Terminal, CheckCircle2, Film } from 'lucide-react';
 
 interface TopBarProps {
   activeTab: string;
@@ -45,6 +45,16 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
             <span>Proses Awal (4 Fondasi)</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('viral-video-prompt')}
+            className={`whitespace-nowrap shrink-0 py-1 transition-colors flex items-center gap-1.5 ${
+              activeTab === 'viral-video-prompt' ? 'text-rose-400 font-bold border-b-2 border-rose-400' : 'hover:text-rose-300 text-rose-300'
+            }`}
+          >
+            <Film className="w-3.5 h-3.5 text-rose-400" />
+            <span>Prompt Video Viral</span>
           </button>
 
           <button

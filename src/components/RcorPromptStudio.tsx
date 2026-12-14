@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Terminal, 
   Sparkles, 
@@ -17,9 +17,32 @@ interface RcorPromptStudioProps {
   products: AffiliateProduct[];
   selectedProduct: AffiliateProduct;
   onSelectProduct: (product: AffiliateProduct) => void;
+  externalPreset?: RcorPromptData | null;
 }
 
 const PRESET_TEMPLATES: Array<{ name: string; description: string; data: RcorPromptData }> = [
+  {
+    name: 'Prompt Master Video Viral AI (Veo / Kling / Sora 9:16)',
+    description: 'Prompt visual sinematik + storyboard detik-per-detik untuk bikin video viral FYP.',
+    data: {
+      role: 'Creative Director Video Viral TikTok & Prompt Engineer AI Video (Veo / Kling / Sora)',
+      context: 'Membuat video pendek vertikal 9:16 berdurasi 30 detik agar masuk FYP organik dan mengarahkan klik keranjang kuning dengan CTR > 4%.',
+      task: 'Susun 1 Master Prompt bahasa Inggris untuk AI Video Generator (lengkap dengan pencahayaan, gerakan kamera, ekspresi kreator, dan B-roll makro) serta storyboard 4 adegan dengan narasi voiceover Bahasa Indonesia.',
+      output: 'Bagian 1: Master Prompt AI Video (English) + Negative Prompt; Bagian 2: Storyboard 0-3s, 3-12s, 12-22s, 22-30s beserta Teks Overlay CapCut.',
+      reference: 'Gaya visual UGC kreator top Shopee Video & TikTok Shop dengan hook 3 detik pattern-interrupt.',
+    },
+  },
+  {
+    name: 'Video Viral ASMR Unboxing & Split-Screen Before-After',
+    description: 'Format video faceless (tanpa tampil wajah) yang mudah viral dan aman dari duplikat.',
+    data: {
+      role: 'Faceless Affiliate Video Director & Direct-Response Visual Strategist',
+      context: 'Memproduksi video affiliate tanpa tampil wajah menggunakan kombinasi klip ASMR unboxing dan split-screen perbandingan masalah vs solusi.',
+      task: 'Buat 6 prompt shot visual B-roll makro (4K slow-motion), panduan efek suara (SFX renyah), dan teks besar di layar maksimal 5 kata per scene.',
+      output: 'Daftar 6 adegan berurutan lengkap dengan Prompt Visual (English), Camera Movement, SFX Cue, dan Teks Layar Indonesia.',
+      reference: 'Estetika minimalis meja kayu pencahayaan hangat + pacing cut setiap 2 detik.',
+    },
+  },
   {
     name: 'Pabrik 1.000 Konten Drip & Anti-Shadowban',
     description: 'Instruksi mandor digital untuk batching konten dengan jeda acak.',
@@ -59,11 +82,18 @@ export const RcorPromptStudio: React.FC<RcorPromptStudioProps> = ({
   products,
   selectedProduct,
   onSelectProduct,
+  externalPreset,
 }) => {
-  const [rcor, setRcor] = useState<RcorPromptData>(PRESET_TEMPLATES[0].data);
+  const [rcor, setRcor] = useState<RcorPromptData>(externalPreset || PRESET_TEMPLATES[0].data);
   const [isExecuting, setIsExecuting] = useState<boolean>(false);
   const [executionOutput, setExecutionOutput] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (externalPreset) {
+      setRcor(externalPreset);
+    }
+  }, [externalPreset]);
 
   const handleApplyPreset = (preset: typeof PRESET_TEMPLATES[0]) => {
     setRcor(preset.data);
